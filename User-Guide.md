@@ -1,4 +1,4 @@
-# Cupsie Printer Provider: User Guide & Instructions
+# Cupsie User Guide & Instructions
 
 Welcome to **Cupsie**, the Chrome extension that brings native CUPS print server queues and standalone IPP/IPPS network printers directly into your Chrome browser's print dialog.
 
