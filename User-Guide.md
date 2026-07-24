@@ -119,3 +119,4 @@ If your printers are not showing up or you encounter printing issues:
 * **Common Errors**:
   * *HTTP 401/403 (Unauthorized / Access Denied)*: The CUPS server has access control lists restricting your username. Ensure your Chrome account username is on the server's allowlist.
   * *Network error*: Verify the printer or CUPS server is powered on, connected to the same network as your computer, and the IP/URL address is correct.
+  * *Proxy or Firewall Block (Non-IPP response / Proxy error)*: If you are on an enterprise network, a proxy or firewall might be intercepting Cupsie's requests. Ensure your printer endpoints are configured to bypass proxies, or verify your proxy credentials if proxy authentication (HTTP 407) is required.
