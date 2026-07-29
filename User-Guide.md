@@ -75,65 +75,45 @@ By default, Cupsie automatically refreshes printer status and capabilities in th
 
 ## 3. Authentication & Login
 
-Some CUPS servers and standalone printers require a username and password before they allow access. Cupsie handles this automatically with a dedicated login dialog.
+If a printer or CUPS server requires a password, Cupsie will automatically pop up a **Printer Login Required** window and ask you to log in.
 
-### When Will I Be Asked to Log In?
+### When Does the Login Prompt Appear?
 
-Cupsie will open a **Printer Login Required** popup window whenever a printer or CUPS server responds with an **HTTP 401 (Unauthorized)** status. This can happen at three points:
+A login popup appears whenever a printer or server rejects the connection because credentials are needed. This can happen:
 
-1. **During printer sync** — When you click **Save Settings** on the Options page (or during a background sync), Cupsie connects to each configured server/printer. If any of them reject the connection with a 401, the login dialog opens automatically after the sync finishes.
-2. **When you open the print dialog** — Every time you press `Ctrl + P` / `Cmd + P`, Cupsie checks if any previously-discovered printers still need credentials. If so, the login popup opens alongside the print dialog.
-3. **During a print job** — If a printer rejects the actual print request with a 401 or 403, Cupsie pauses the job, opens the login dialog, and waits for you to enter credentials. Once saved, it retries the print automatically.
+* After you click **Save Settings** on the Options page
+* When you open Chrome's print dialog (`Ctrl + P` / `Cmd + P`)
+* When you try to print and the printer asks for a password — Cupsie will pause the job, let you log in, and then retry automatically
 
-> [!NOTE]
-> The login dialog will only appear once at a time. If it is already open, Cupsie will focus the existing window instead of opening a duplicate.
+Only one login window opens at a time.
 
-### How to Use the Login Dialog
+### Using the Login Dialog
 
-When the login popup appears:
+1. You'll see each printer or server that needs a password, listed by name.
+2. Enter the **Username** and **Password** for each one.
+3. Click **Save Credentials**. Cupsie will immediately test them.
+   * ✅ **Green message** = credentials worked. The dialog closes on its own.
+   * ❌ **Red message** = wrong credentials. Fix them and try again.
+4. Click **Cancel** to close without saving.
 
-1. Each printer or CUPS server that needs credentials is listed by name (or URL).
-2. Enter the **Username** and **Password** for each device.
-3. Click **Save Credentials** — Cupsie will save the credentials, immediately re-sync, and verify them against the server.
-   * If verification **succeeds**, you will see a green **"All connections verified successfully!"** message and the dialog will close automatically.
-   * If verification **fails**, a red **"Authentication failed. Please verify credentials."** message will appear so you can correct the username or password and try again.
-4. Click **Cancel** to close the dialog without saving.
+**Don't have the password?** Check the **"Don't ask again"** box next to that printer and click Save. Cupsie will stop asking and skip that device during sync. You can undo this later from the **Stored Credentials** section on the Options page.
 
-### Skipping a Printer ("Don't ask again")
+### Where Are Credentials Saved?
 
-If you do not have credentials for a particular printer or simply want to stop being prompted for it:
+* Credentials are saved **locally on your computer only** — they do not sync to other devices. You'll need to enter them again on each machine.
+* Passwords are only sent to the specific printer or server they belong to.
+* If you save credentials for one address on a CUPS server, they apply to all queues on that same server.
 
-1. Check the **☐ Don't ask again (skip this printer/server)** checkbox next to that device.
-2. Click **Save Credentials**.
-3. That device will be permanently excluded from future login prompts and sync attempts. It will appear as **"Skipped (ignored)"** in the Sync Results on the Options page.
+### Viewing & Removing Credentials
 
-> [!TIP]
-> To un-skip a device later, remove the saved credential entry from the **Stored Credentials** section on the Options page and re-save.
+Open the Options page and scroll to **Stored Credentials**. You'll see each saved URL and username (passwords are hidden). Click the **✕** button to remove one, then click **Save Settings**.
 
-### How Credentials Are Stored
+### "Default Requesting Username" vs. Login Password
 
-* Credentials are stored **locally on the device** in Chrome's extension local storage (`chrome.storage.local`). They are **not synced** across devices via Chrome Sync, so you will need to enter them separately on each computer.
-* Cupsie attaches credentials to requests as **HTTP Basic Authentication** headers. The username and password are sent only to the specific printer or CUPS server they were saved for.
-* When Cupsie connects to a device, it first tries an **exact URL match** for stored credentials. If no exact match is found, it falls back to matching by **hostname and port**, so credentials saved for one queue on a CUPS server will apply to all queues on that server.
+These are two different things:
 
-### Managing Stored Credentials on the Options Page
-
-The **Stored Credentials** section on the Options page shows all saved username/URL pairs:
-
-* Each entry displays the **server or printer URL** and the associated **username** (passwords are never shown).
-* Click the **✕** button next to any entry to delete that credential. Click **Save Settings** to confirm the removal.
-
-### Default Requesting Username vs. Login Credentials
-
-Cupsie uses two separate identity systems — it is important to understand the difference:
-
-| Setting | Purpose | Where to set it |
-| :--- | :--- | :--- |
-| **Default Requesting Username** | The IPP `requesting-user-name` sent with every print job and discovery request. Controls which queues you can *see* (allowlist/denylist filtering). Does **not** grant HTTP-level access. | Options page → **Default Requesting Username** field |
-| **Login Credentials** (username + password) | HTTP Basic Authentication credentials sent in the `Authorization` header. Required when a server responds with HTTP 401. | Entered via the **Login dialog** or visible in the **Stored Credentials** section |
-
-* If your printers do **not** require a password, you only need to set the **Default Requesting Username** (or leave it blank to use the default "Chrome User").
-* If your printers **do** require a password, Cupsie will prompt you with the login dialog. The requesting username field is still used for IPP-level identity, but the login credentials handle the HTTP authentication layer.
+* **Default Requesting Username** (Options page) — tells the printer *who you are* so it can decide which queues to show you. No password involved. If left blank, defaults to "Chrome User".
+* **Login Credentials** (the login popup) — the actual username + password needed when a server demands authentication. Only required if the server is password-protected.
 
 ---
 
