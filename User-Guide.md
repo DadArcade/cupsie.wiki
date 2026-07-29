@@ -43,8 +43,8 @@ If your printers are hosted on a central CUPS server:
 <summary>🔑 <b>Username-Based Printer Access</b></summary>
 <br>
 
-Access to certain printers and queues may depend on your Chrome profile's username:
-* **How Cupsie identifies you**: Cupsie retrieves the email address of the active logged-in Google Account in Chrome (e.g., `username@example.com`) and extracts the username prefix before the `@` symbol (in this case, `username`).
+Access to certain printers and queues may depend on the username you entered in the Options:
+* **How Cupsie identifies you**: Cupsie uses 'Chrome user' username by default, but you can change it in the Options.
 * **Printer Visibility**: If a printer on a CUPS server is configured with allowlists or denylists, Cupsie will only discover and show that printer if your username is authorized to use it.
 * **Printing Permissions**: If you manually configure a standalone printer that restricts access, print jobs will fail with a "Not authorized" or "Access denied" warning if your username does not have printing rights.
 * **If a printer is missing**: Please contact your printer administrator to verify that your username is on the printer's allowlist.
@@ -58,7 +58,7 @@ If you have a printer connected directly to your network without a print server:
    * **URL**: The direct IPP or HTTP printer endpoint address.
      * *Example:* `ipp://192.168.1.50:631/ipp/print` or `http://10.0.1.25/ipp/print`
    * **Name** (Optional): A friendly nickname for the printer (e.g., `Office Color Laser`).
-3. You can add multiple standalone printers by clicking **+ Add Printer** and adding more lines.
+3. You can add multiple standalone printers by clicking **+ Add Another Printer** and adding more lines.
 
 <details>
 <summary><b>Customizing the Sync Interval</b></summary>
