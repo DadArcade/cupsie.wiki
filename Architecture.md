@@ -25,18 +25,7 @@ When a user has Chrome Sync enabled and sets up the extension on a new device (e
 
 ---
 
-## 2. Username Retrieval from Synced Account
-
-To support user-level access controls, the extension identifies the currently logged-in Chrome user.
-2. If the user is synced and the API returns an email address (e.g., `bob@example.com`), the extension extracts the username portion before the `@` symbol:
-   ```javascript
-   return userInfo.email.split('@')[0]; // returns "bob"
-   ```
-3. If the profile email is unavailable (e.g., sync disabled), it falls back to `null` or a generic username like `"Chrome User"`.
-
----
-
-## 3. Access Verification & CUPS Allowlists
+## 2. Access Verification & CUPS Allowlists
 
 CUPS servers specify who is authorized to print to specific queues using user control lists. The extension enforces this at the client level across three distinct phases.
 
@@ -57,7 +46,7 @@ The extension applies the helper `isUserAllowed(username, allowedList, deniedLis
 
 ---
 
-## 4. Optimized Sync Pattern (One-Query Sync)
+## 3. Optimized Sync Pattern (One-Query Sync)
 
 To keep network overhead low and prevent performance degradation, the extension minimizes traffic when communicating with printers.
 
@@ -107,7 +96,7 @@ To avoid repeated capabilities queries, retrieved capabilities are cached in `ca
 
 ---
 
-## 5. IPP Response Parsing & CDD Translation
+## 4. IPP Response Parsing & CDD Translation
 
 The extension handles the low-level encoding and mapping of IPP attributes itself, without external dependencies.
 
