@@ -15,12 +15,6 @@ When a user manually adds CUPS servers or standalone IPP printers in the Options
 3. The options page pops-up an access permission message to request accessing all the added printers and/or CUPS servers.
 4. If permissions are granted, settings are persisted to `chrome.storage.sync` to allow the synchronization if the user multiple computers.
 
-### Enterprise Policy Bypass
-For enterprise deployments, prompt-free installation is critical. IT administrators can bypass the dynamic host permissions prompts using Chrome's extension management policy (`ExtensionSettings`):
-1. The extension is deployed in `force_installed` installation mode.
-2. The administrator defines `runtime_allowed_hosts` in the policy (e.g. `["<all_urls>"]` or specific internal IP range patterns).
-3. Chrome automatically grants these host permissions upon installation, allowing the background sync and printing operations to proceed seamlessly without prompting the user.
-
 ### Synced Settings & Missing Device Permissions
 When a user has Chrome Sync enabled and sets up the extension on a new device (e.g., Computer2):
 1. Chrome Sync automatically restores their printer URLs and sync settings from `chrome.storage.sync`.

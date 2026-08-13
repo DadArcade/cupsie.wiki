@@ -28,8 +28,6 @@ This will open the `options.html` page:
 <img width="60%" alt="cupsie-options" src="https://github.com/user-attachments/assets/87864635-4732-418c-a9d9-c052735b0c46" />
 
 
-
-
 ### Adding CUPS Servers
 If your printers are hosted on a central CUPS server:
 1. Locate the **CUPS Servers** section.
@@ -40,8 +38,9 @@ If your printers are hosted on a central CUPS server:
      https://cups-server.local
      ```
 3. Cupsie will query the CUPS server at each address and automatically discover all available print queues configured on it that you have access to. 
-   > [!NOTE]
-   > If you use https, Cupsie will only connect to servers with trusted certificates.
+
+> [!NOTE]
+> If you use https, Cupsie will only connect to servers with trusted SSL certificates.
 
 <details>
 <summary>🔑 <b>Username-Based Printer Access</b></summary>
@@ -169,4 +168,4 @@ If your printers are not showing up or you encounter printing issues:
 * **Common Errors**:
   * *HTTP 401/403 (Unauthorized / Access Denied)*: The CUPS server requires credentials. The login dialog should appear automatically — enter your username and password. If the error persists after logging in, verify your credentials with your system administrator.
   * *Network error*: Verify the printer or CUPS server is powered on, connected to the same network as your computer, and the IP/URL address is correct.
-  * *Proxy or Firewall Block (Non-IPP response / Proxy error)*: If you are on an enterprise network, a proxy or firewall might be intercepting Cupsie's requests. Ensure your printer endpoints are configured to bypass proxies, or verify your proxy credentials if proxy authentication (HTTP 407) is required.
+  * *Proxy or Firewall Block (Non-IPP response / Proxy error)*: If you are on an enterprise network, a proxy or firewall might be intercepting Cupsie's requests. Verify your proxy credentials if proxy authentication (HTTP 407) is required.
