@@ -25,7 +25,10 @@ Open [Cupsie Extension](https://chromewebstore.google.com/detail/dekecaodhfljnec
 
 This will open the `options.html` page:
 
-<img width="50%" alt="options-screenshot" src="https://github.com/user-attachments/assets/cc96a267-8845-43c9-9119-b10910ef2f48" />
+<img width="60%" alt="cupsie-options" src="https://github.com/user-attachments/assets/87864635-4732-418c-a9d9-c052735b0c46" />
+
+
+
 
 ### Adding CUPS Servers
 If your printers are hosted on a central CUPS server:
