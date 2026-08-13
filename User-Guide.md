@@ -79,7 +79,7 @@ Chrome requires explicit permission to access devices on your local network:
 <img width="458" height="279" alt="cupsie-permissions" src="https://github.com/user-attachments/assets/a9630987-bf0e-4cd0-8f6b-f0f4d2f2dfb5" />
 
 > [!TIP]
-> **Multiple Computers / Chrome Sync**: If you sign into Chrome on another PC, your printer list syncs automatically, but local network permissions must be granted per-device. Click **Save Settings** on the new computer when prompted.
+> **Multiple Computers / Chrome Sync**: If you sign into Chrome on another PC, your printer list syncs automatically, but local network permissions must be granted per-device. Click **Save Settings** on the new computer when prompted to trigger the permission pop-up and grant network access to your CUPS servers/printers.
 
 ---
 
