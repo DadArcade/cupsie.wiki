@@ -117,6 +117,9 @@ If a printer or server requires password authentication, a **Printer Login Requi
 | **HTTP 401 / 403 Unauthorized** | Server requires authentication | Enter valid credentials in the login popup. Manage stored logins under **Stored Credentials**. |
 | **Network Connection Failed** | Printer offline or wrong subnet | Ensure printer is powered on and connected to the same local network. |
 | **Proxy / Firewall Block (HTTP 407)** | Enterprise network interception | Verify network proxy credentials or consult your network administrator. |
+| **Failed to fetch**| Server is not reachable or SSL certificate not trusted | Check if the SSL certificate on the target device is trusted by your Chrome browser. Check the hostname/IP address for typos. |
+
+
 
 ### Diagnostic Logs
 1. Click **View Troubleshooting Logs →** on the Options page to view the 24 most recent events.
