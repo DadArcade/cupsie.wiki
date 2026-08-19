@@ -90,6 +90,8 @@ Chrome requires explicit permission to access devices on your local network:
 3. Custom printer settings (trays, paper type, stapling, duplexing) can be adjusted under advanced options.
 4. Click **Print**!
 
+<img width="60%" alt="cupsie-printer-list" src="https://github.com/user-attachments/assets/9540a858-e68e-492b-8c09-2f68d2c5a24f" />
+
 ---
 
 ## 5. Authentication & Saved Passwords
